@@ -200,6 +200,29 @@
   .plan-i b{font-weight:700}
   .plan-i.warn{background:rgba(231,195,107,.12); border:1px solid rgba(231,195,107,.35); border-radius:10px; padding:8px 10px; color:#EBD8A6}
 
+  /* checklist giornaliera */
+  .check{background:var(--panel); border-radius:var(--radius); margin:0 16px 12px; padding:12px 14px 10px; box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .check-h{display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; margin-bottom:4px}
+  .check-count{margin-left:auto; color:var(--green); font-size:15px}
+  .check-streak{color:#E7C36B; font-size:13px; font-weight:700}
+  .check-row{display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid rgba(255,255,255,.06)}
+  .check-box{width:28px; height:28px; border-radius:50%; border:2px solid var(--muted); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px; color:transparent}
+  .check-row.on .check-box{background:var(--green); border-color:var(--green); color:#173324}
+  .check-txt b{display:block; font-size:15px; font-weight:600}
+  .check-row.on .check-txt b{color:var(--muted); text-decoration:line-through}
+  .check-txt small{color:var(--muted); font-size:12px; line-height:1.3; display:block}
+  .check-done{color:var(--green); font-weight:700; font-size:14px; text-align:center; padding:8px 0 2px}
+  /* la mia giornata */
+  .day{background:var(--panel); border-radius:0 0 var(--radius) var(--radius); padding:10px 16px 14px}
+  .day-intro{background:var(--row); border-radius:10px; padding:9px 12px; font-size:14px; margin-bottom:6px; line-height:1.4}
+  .day-step{display:flex; gap:12px; padding:10px 0; border-top:1px solid rgba(255,255,255,.06)}
+  .day-step:first-of-type{border-top:none}
+  .day-t{font-size:24px; line-height:1; width:30px; text-align:center; flex-shrink:0}
+  .day-step b{display:block; font-size:15px; margin-bottom:2px}
+  .day-step span{color:var(--muted); font-size:13px; line-height:1.4} .day-step span b{display:inline; color:var(--txt); font-size:13px}
+  .day-rules{margin-top:10px; background:rgba(126,217,167,.12); border:1px solid rgba(126,217,167,.35); border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.6}
+  .day-rt{color:var(--green); font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:.4px; margin-bottom:2px}
+
   /* acqua */
   .water{background:var(--panel); border-radius:var(--radius); margin:12px 16px 4px; padding:16px}
   .water-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:11px}
@@ -484,6 +507,7 @@
     <div id="profileBar"></div>
     <div id="msgCard"></div>
     <div id="todayCard"></div>
+    <div id="checkCard"></div>
     <div class="acc" data-acc="water"><button class="acc-h" onclick="accToggle('water')"><span>💧 Acqua</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="waterCard"></div></div></div>
     <div class="acc" data-acc="weight"><button class="acc-h" onclick="accToggle('weight')"><span>📈 Progressi</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="weightCard"></div><div id="progressCard"></div></div></div>
     <div class="acc" data-acc="supp"><button class="acc-h" onclick="accToggle('supp')"><span>💊 Integratori</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="suppCard"></div></div></div>
@@ -497,6 +521,7 @@
       </div>
     </div></div>
     <div class="acc" data-acc="food"><button class="acc-h" onclick="accToggle('food')"><span>🍽️ Alimentazione</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="foodRules"></div></div></div>
+    <div class="acc" data-acc="day"><button class="acc-h" onclick="accToggle('day')"><span>🕘 La mia giornata</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="dayBody"></div></div></div>
     <div class="acc" data-acc="plan"><button class="acc-h" onclick="accToggle('plan')"><span>🗓️ Piano del mese</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="planBody"></div></div></div>
   </main>
 </div>
@@ -771,7 +796,7 @@ const DEFAULT_SUPPS_ERJOLA = [
 const _mem = {}; // fallback in memoria se localStorage non è disponibile (es. navigazione privata)
 // chiavi che appartengono al SINGOLO profilo (persona). Solo le schede restano condivise.
 // gg_last (pesi dell'ultima volta) e gg_sessions (storico) sono per-profilo: ognuno tiene i suoi.
-const PROFILE_KEYS = new Set(['gg_weights','gg_water','gg_water_goal','gg_food_goals','gg_food_diary','gg_food_recent','gg_food_custom','gg_food_dishes','gg_food_profile','gg_message','gg_bg','gg_supps','gg_supps_log','gg_last','gg_sessions','gg_alt_choice','gg_waist','gg_photos']);
+const PROFILE_KEYS = new Set(['gg_weights','gg_water','gg_water_goal','gg_food_goals','gg_food_diary','gg_food_recent','gg_food_custom','gg_food_dishes','gg_food_profile','gg_message','gg_bg','gg_supps','gg_supps_log','gg_last','gg_sessions','gg_alt_choice','gg_waist','gg_photos','gg_check_log']);
 let profiles = null, activeProfile = null;
 function pk(k){ return (activeProfile && PROFILE_KEYS.has(k)) ? ('gg_p_' + activeProfile + '_' + k) : k; }
 function rawGet(k){ try{ const v = localStorage.getItem(k); if(v != null) return JSON.parse(v); }catch(e){} return (k in _mem) ? _mem[k] : undefined; }
@@ -1031,6 +1056,69 @@ function renderHome(){
   }).join('');
 }
 
+/* ================= CHECKLIST GIORNALIERA ================= */
+// voci: alcune "manuali" (si spuntano qui), altre "collegate" (lette da integratori e acqua, e spuntabili anche da qui)
+const CHECK_ITEMS = [
+  {id:'morning', label:'Acqua + creatina + multivitaminico appena sveglio', sub:'prima di caffè e sigaretta', supps:['Creatina','Multivitaminico']},
+  {id:'lunch',   label:'Pranzo completo', sub:'proteina + verdura + carbo + olio, seduto e con calma'},
+  {id:'dinner',  label:'Cena leggera', sub:'proteina + verdura, poco o niente carbo'},
+  {id:'nosnack', label:'Niente spiluccare dopo cena', sub:'dopo cena si chiude il banco'},
+  {id:'evening', label:'Ashwagandha + magnesio la sera', sub:'30–60 min prima di dormire', supps:['Ashwagandha','Magnesio']},
+  {id:'water',   label:'Acqua ~2 litri', sub:'segnala nella tendina Acqua', water:true}
+];
+let checkLog = store.get('gg_check_log', {});   // {data: [id,...]} solo per le voci manuali
+function suppNamesMatching(prefixes){ return supps.filter(function(x){ return prefixes.some(function(pf){ return suppName(x).toLowerCase().indexOf(pf.toLowerCase()) === 0; }); }).map(suppName); }
+function checkDone(item, dk){
+  if(item.supps){ const names = suppNamesMatching(item.supps); if(!names.length) return false; const t = suppsLog[dk] || []; return names.every(function(n){ return t.indexOf(n) > -1; }); }
+  if(item.water){ if(dk !== todayStr()) return !!(checkLog[dk] && checkLog[dk].indexOf('water') > -1); return (water.ml || 0) >= waterGoal; }
+  return !!(checkLog[dk] && checkLog[dk].indexOf(item.id) > -1);
+}
+function toggleCheck(id){
+  const item = CHECK_ITEMS.find(function(x){ return x.id === id; }); if(!item) return;
+  const dk = todayStr();
+  if(item.supps){
+    const names = suppNamesMatching(item.supps); const on = checkDone(item, dk);
+    const t = (suppsLog[dk] || []).slice();
+    names.forEach(function(n){ const i = t.indexOf(n); if(on && i > -1) t.splice(i,1); if(!on && i < 0) t.push(n); });
+    suppsLog[dk] = t; store.set('gg_supps_log', suppsLog); renderSupps();
+  } else if(item.water){
+    if(checkDone(item, dk)){ toast('L’acqua la togli dalla tendina Acqua'); return; }
+    water.ml = waterGoal; store.set('gg_water', water); renderWater();
+  } else {
+    const t = (checkLog[dk] || []).slice(); const i = t.indexOf(id);
+    if(i > -1) t.splice(i,1); else t.push(id);
+    checkLog[dk] = t; store.set('gg_check_log', checkLog);
+  }
+  renderCheck(); renderToday();
+}
+// a fine giornata l'acqua va "congelata" nel log, altrimenti domani non si saprebbe più
+function freezeWaterCheck(){ const dk = todayStr(); if((water.ml||0) >= waterGoal){ const t = (checkLog[dk]||[]).slice(); if(t.indexOf('water') < 0){ t.push('water'); checkLog[dk] = t; store.set('gg_check_log', checkLog); } } }
+function checkAllDone(dk){ return CHECK_ITEMS.every(function(it){ return checkDone(it, dk); }); }
+function checkStreak(){
+  let d = new Date(); let n = 0;
+  if(!checkAllDone(dayKey(d))) d.setDate(d.getDate()-1);   // oggi non ancora completo: parto da ieri
+  while(checkAllDone(dayKey(d))){ n++; d.setDate(d.getDate()-1); if(n > 999) break; }
+  return n;
+}
+function renderCheck(){
+  const el = document.getElementById('checkCard'); if(!el) return;
+  if(activeProfile !== profiles[0]){ el.innerHTML = ''; return; }   // la checklist è di Gigio
+  freezeWaterCheck();
+  const dk = todayStr();
+  const doneN = CHECK_ITEMS.filter(function(it){ return checkDone(it, dk); }).length;
+  const stk = checkStreak();
+  el.innerHTML = '<div class="check"><div class="check-h"><span>✅ Oggi</span><span class="check-count">'+doneN+'/'+CHECK_ITEMS.length+'</span>'+
+    (stk>0 ? '<span class="check-streak">🔥 '+stk+(stk===1?' giorno':' giorni')+'</span>' : '')+'</div>'+
+    CHECK_ITEMS.map(function(it){
+      const on = checkDone(it, dk);
+      return '<div class="check-row'+(on?' on':'')+'" onclick="toggleCheck(\''+it.id+'\')">'+
+        '<span class="check-box">'+(on?'✓':'')+'</span>'+
+        '<span class="check-txt"><b>'+esc(it.label)+'</b><small>'+esc(it.sub)+'</small></span></div>';
+    }).join('')+
+    (doneN === CHECK_ITEMS.length ? '<div class="check-done">Giornata in ordine 💪</div>' : '')+
+    '</div>';
+}
+
 /* ================= OGGI (cosa tocca, come sto andando) ================= */
 function localDay(d){ const x = new Date(d); return new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
 function dayKey(d){ const x = localDay(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
@@ -1064,9 +1152,10 @@ function renderToday(){
   const ph = isGigio ? planPhase() : 'after';
   const wk = workoutsThisWeek(), goal = (ph==='pre') ? 2 : 3;
   const streak = suppStreak();
+  const cstk = isGigio ? checkStreak() : streak;
   const daysOff = last ? daysAgo(last.date) : null;
   let restTxt = '';
-  if(ph === 'recovery') restTxt = '<div class="today-rest">🩹 Recupero post-operazione: niente pesi né vogatore finché il chirurgo non dà l’ok. Pranzo completo + shake, le proteine servono a cicatrizzare.</div>';
+  if(ph === 'recovery') restTxt = '<div class="today-rest">🩹 Fino al controllo del 14/12: niente pesi né sforzi, al massimo 10 min di vogatore tranquillo. Oggi conta la checklist, non la scheda.</div>';
   else if(ph === 'pre') restTxt = '<div class="today-rest">🚣 Piano: 10 min di vogatore tranquillo alcune mattine + una scheda 1–2 volte a settimana. Niente apnea sui carichi pesanti.'+(daysOff !== null && daysOff >= 4 ? ' Sono '+daysOff+' giorni fermo: bastano 5 minuti.' : '')+'</div>';
   else if(daysOff !== null && daysOff >= 4) restTxt = '<div class="today-rest">⚠️ Sono '+daysOff+' giorni che non ti alleni: bastano 5 minuti per iniziare, poi si vede.</div>';
   el.innerHTML = '<div class="today"><div class="today-h">Oggi</div>'+
@@ -1075,7 +1164,7 @@ function renderToday(){
     (ph === 'recovery' ? '<div class="today-main"><div class="t"><b>Stop allenamento</b><span>'+lastTxt+'</span></div></div>' : '')+
     '<div class="today-stats">'+
       '<div class="today-stat"><b'+(wk>=goal?'':' class="warn"')+'>'+wk+'/'+goal+'</b><span>allenamenti<br>questa settimana</span></div>'+
-      '<div class="today-stat"><b'+(streak>0?'':' class="warn"')+'>'+streak+'</b><span>giorni di fila<br>integratori</span></div>'+
+      '<div class="today-stat"><b'+(cstk>0?'':' class="warn"')+'>'+cstk+'</b><span>giorni di fila<br>checklist</span></div>'+
       '<div class="today-stat"><b>'+sessions.length+'</b><span>allenamenti<br>in totale</span></div>'+
     '</div>'+ restTxt +'</div>';
 }
@@ -1097,12 +1186,32 @@ function renderFoodRules(){
     '</div>';
 }
 
+/* ================= LA MIA GIORNATA (solo consultazione) ================= */
+function renderDay(){
+  const el = document.getElementById('dayBody'); if(!el) return;
+  const acc = document.querySelector('.acc[data-acc="day"]'); if(acc) acc.style.display = (activeProfile === profiles[0]) ? '' : 'none';
+  const step = function(t, title, body){ return '<div class="day-step"><div class="day-t">'+t+'</div><div><b>'+title+'</b><span>'+body+'</span></div></div>'; };
+  el.innerHTML = '<div class="day">'+
+    '<div class="day-intro">Non mangiare poco: mangiare <b>in ordine</b>. Orari fissi, cena leggera, dopo cena si chiude.</div>'+
+    step('🌅', 'Appena sveglio', 'Acqua + creatina + multivitaminico, <b>prima</b> di caffè e sigaretta. Se lo stomaco brontola, uno yogurt proteico da bere.')+
+    step('🍛', 'Pranzo (orario fisso)', 'Il pasto forte: proteina + verdura + 1 porzione di carboidrati + olio a crudo. Seduto e con calma.')+
+    step('🥤', 'Pomeriggio', 'Se la fame è vera: shake o frutta. Niente dolci e snack a caso.')+
+    step('🥗', 'Cena (orario decente)', 'Proteina + verdura leggera (insalata, finocchi, spinaci), poco o niente carbo. Semplice e asciutta. Poi stop.')+
+    step('🌙', 'Sera', 'Ashwagandha + magnesio bisglicinato. Il banco è chiuso.')+
+    '<div class="day-rules"><div class="day-rt">Le 3 regole</div>'+
+      '<div>1. Orari fissi, e dopo cena si chiude.</div>'+
+      '<div>2. Verdura a pranzo e a cena + acqua (~2 litri).</div>'+
+      '<div>3. Sgarro solo programmato, nel weekend.</div></div>'+
+    '</div>';
+}
+
 /* ================= PIANO DEL MESE (solo consultazione) ================= */
 const PLAN_SURGERY = '2026-11-10';   // operazione setto nasale
-const PLAN_RECOVERY_WEEKS = 3;       // stop completo dopo l'operazione (o finché il chirurgo non dà l'ok)
+const PLAN_RECOVERY_WEEKS = 3;       // (storico) stop completo dopo l'operazione
+const PLAN_CLEAR = '2026-12-14';     // controllo post-operazione: fino a lì niente sforzi, al massimo vogatore tranquillo
 function planPhase(){
   const today = localDay(new Date()), op = localDay(PLAN_SURGERY);
-  const end = new Date(op); end.setDate(end.getDate() + PLAN_RECOVERY_WEEKS*7);
+  const end = localDay(PLAN_CLEAR);
   if(today < op) return 'pre';
   if(today < end) return 'recovery';
   return 'after';
@@ -1113,7 +1222,7 @@ function renderPlan(){
   const acc = document.querySelector('.acc[data-acc="plan"]'); if(acc) acc.style.display = (activeProfile === profiles[0]) ? '' : 'none';
   const ph = planPhase(), dt = daysTo(PLAN_SURGERY);
   const now = ph==='pre' ? '⏳ Oggi: fase di ripartenza, '+dt+(dt===1?' giorno':' giorni')+' all’operazione'
-           : ph==='recovery' ? '🩹 Oggi: recupero post-operazione ('+(-dt)+(dt===-1?' giorno':' giorni')+' fa). Stop allenamento'
+           : ph==='recovery' ? '🩹 Oggi: recupero. Controllo il 14/12 ('+daysTo(PLAN_CLEAR)+' giorni): fino a lì niente sforzi, al massimo vogatore tranquillo'
            : '🚀 Oggi: recupero finito, si riparte da una base migliore';
   el.innerHTML = '<div class="plan">'+
     '<div class="plan-now">'+now+'</div>'+
@@ -1123,7 +1232,7 @@ function renderPlan(){
       '<div class="plan-i">🍛 <b>Cibo:</b> pranzo completo come base + shake per le proteine.</div>'+
       '<div class="plan-i warn">⚠️ <b>Setto deviato + sinusite:</b> niente sforzi in apnea con carichi massimali (squat e stacchi pesanti). Se il naso pulsa: alleggerisci e respira, non trattenere il fiato.</div></div>'+
     '<div class="plan-ph'+(ph==='recovery'?' cur':'')+'"><div class="plan-t">2 · 10 novembre — operazione al setto nasale</div>'+
-      '<div class="plan-i">🛑 <b>Stop completo 2–3 settimane</b>, o finché il chirurgo non dà l’ok: niente pesi, niente vogatore, niente sforzi. All’inizio non soffiare il naso.</div>'+
+      '<div class="plan-i">🛑 <b>Fino al controllo del 14/12:</b> niente pesi, niente sforzi. Al massimo vogatore tranquillo. Dall’ok del medico si riparte con la scheda, leggero. Non anticipare: il naso prima deve essere a posto.</div>'+
       '<div class="plan-i">🥩 <b>Continua</b> pranzo completo + shake: le proteine aiutano la cicatrizzazione.</div></div>'+
     '<div class="plan-ph'+(ph==='after'?' cur':'')+'"><div class="plan-t">3 · Dopo il recupero</div>'+
       '<div class="plan-i">💪 Si riparte, da una base migliore di oggi. Prima settimana carichi leggeri, poi si risale.</div></div>'+
@@ -1551,7 +1660,7 @@ function addWater(ml){
   const wasBelow = water.ml < waterGoal;
   water.ml = Math.max(0, water.ml + ml);
   store.set('gg_water', water);
-  renderWater();
+  renderWater(); renderCheck(); renderToday();
   if(ml > 0 && wasBelow && water.ml >= waterGoal) toast('Obiettivo acqua raggiunto! 💧');
 }
 function changeWaterGoal(){
@@ -2207,7 +2316,8 @@ function switchProfile(name){
   reloadProfileData();
   applyBackground();
   waist = store.get('gg_waist', []); photos = store.get('gg_photos', []);
-  renderProfileBar(); renderMsgCard(); renderWater(); renderWeight(); renderProgress(); renderSupps(); renderHome(); renderToday(); renderFoodRules(); renderPlan();
+  renderProfileBar(); renderMsgCard(); renderWater(); renderWeight(); renderProgress(); checkLog = store.get('gg_check_log', {});
+  renderSupps(); renderHome(); renderCheck(); renderToday(); renderFoodRules(); renderDay(); renderPlan();
   show('scr-home'); window.scrollTo(0,0);
   toast('Profilo: ' + name);
 }
@@ -2385,7 +2495,7 @@ function toggleSupp(i){
   const idx = taken.indexOf(nm);
   if(idx > -1) taken.splice(idx,1); else taken.push(nm);
   suppsLog[d] = taken; store.set('gg_supps_log', suppsLog);
-  renderSupps(); renderToday();
+  renderSupps(); renderToday(); renderCheck();
 }
 function addSupp(){
   const v = prompt('Nome integratore (es. Creatina):'); if(v === null) return;
@@ -2604,8 +2714,10 @@ renderProfileBar();
 renderMsgCard();
 renderSupps();
 renderHome();
+renderCheck();
 renderToday();
 renderFoodRules();
+renderDay();
 renderPlan();
 renderWater();
 renderWeight();
