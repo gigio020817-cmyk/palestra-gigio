@@ -223,6 +223,37 @@
   .day-rules{margin-top:10px; background:rgba(126,217,167,.12); border:1px solid rgba(126,217,167,.35); border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.6}
   .day-rt{color:var(--green); font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:.4px; margin-bottom:2px}
 
+  /* ===== home a schede ===== */
+  .home-main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .tab-panel{display:none} .tab-panel.active{display:block}
+  .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex;
+    background:rgba(28,31,50,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.07); padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar .tab{flex:1; background:none; border:none; color:var(--muted); font-size:11px; font-weight:600;
+    display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px; border-radius:12px}
+  .tabbar .tab span{font-size:21px; line-height:1}
+  .tabbar .tab.on{color:var(--green); background:rgba(126,217,167,.10)}
+  .tab-title{font-size:24px; font-weight:800; padding:calc(18px + env(safe-area-inset-top)) 16px 8px; text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .hero{padding:calc(16px + env(safe-area-inset-top)) 16px 4px}
+  .hero-row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .hero-hi{font-size:22px; font-weight:800; text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .hero-date{color:rgba(255,255,255,.8); font-size:13.5px; text-transform:capitalize; text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .hero .pbar{margin:0; gap:6px} .hero .pchip{padding:7px 11px; font-size:13px} .hero .pchip.add{display:none}
+  .tile-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 16px 12px}
+  .tile{background:var(--panel); border-radius:var(--radius); padding:14px; box-shadow:0 4px 14px rgba(0,0,0,.22); display:flex; flex-direction:column; gap:2px; cursor:pointer}
+  .tile-ic{font-size:22px; line-height:1; margin-bottom:4px}
+  .tile-v{font-size:22px; font-weight:800; color:var(--green)}
+  .tile-l,.tile-s{color:var(--muted); font-size:12.5px; line-height:1.3}
+  .tile-t{font-size:16px; font-weight:700}
+  .tile.big{min-height:104px}
+  .tile.sel{outline:2px solid var(--green)}
+  .guide-body{margin-top:2px}
+  .guide-sec{display:none} .guide-sec.open{display:block}
+  .guide-sec .supp, .guide-sec .plan, .guide-sec .day, .guide-sec .food-rules{margin:0 16px 12px; border-radius:var(--radius)}
+  .version{text-align:center; color:rgba(255,255,255,.45); font-size:11.5px; padding:6px 0 14px}
+  .today{margin-top:4px}
+  .today-ok{display:inline-block; margin-top:8px; background:var(--row); color:var(--txt); border:1px solid var(--row); border-radius:10px; padding:7px 11px; font-size:12.5px; font-weight:600}
+
   /* acqua */
   .water{background:var(--panel); border-radius:var(--radius); margin:12px 16px 4px; padding:16px}
   .water-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:11px}
@@ -502,16 +533,27 @@
 
 <!-- ============ HOME ============ -->
 <div class="screen active" id="scr-home">
-  <header><div class="spacer44"></div><h1>Gigio Gym</h1><div class="spacer44"></div></header>
-  <main>
-    <div id="profileBar"></div>
-    <div id="msgCard"></div>
-    <div id="todayCard"></div>
-    <div id="checkCard"></div>
-    <div class="acc" data-acc="water"><button class="acc-h" onclick="accToggle('water')"><span>💧 Acqua</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="waterCard"></div></div></div>
-    <div class="acc" data-acc="weight"><button class="acc-h" onclick="accToggle('weight')"><span>📈 Progressi</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="weightCard"></div><div id="progressCard"></div></div></div>
-    <div class="acc" data-acc="supp"><button class="acc-h" onclick="accToggle('supp')"><span>💊 Integratori</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="suppCard"></div></div></div>
-    <div class="acc" data-acc="training"><button class="acc-h" onclick="accToggle('training')"><span>🏋️ Allenamento</span><span class="acc-c">▾</span></button><div class="acc-b">
+  <main class="home-main">
+
+    <!-- TAB OGGI -->
+    <section class="tab-panel active" data-tab="oggi">
+      <div class="hero">
+        <div class="hero-row"><div><div class="hero-hi" id="heroHi">Ciao</div><div class="hero-date" id="heroDate"></div></div><div id="profileBar"></div></div>
+      </div>
+      <div id="msgCard"></div>
+      <div id="todayCard"></div>
+      <div id="checkCard"></div>
+      <div class="tile-grid">
+        <div class="tile" onclick="goTab('progressi')"><div class="tile-ic">⚖️</div><div class="tile-v" id="tileWeight">–</div><div class="tile-l">peso</div></div>
+        <div class="tile" onclick="goTab('guida'); openGuide('supp')"><div class="tile-ic">💊</div><div class="tile-v" id="tileSupp">–</div><div class="tile-l">integratori oggi</div></div>
+      </div>
+      <div id="waterCard"></div>
+      <div class="version" onclick="forceUpdate()">Gigio Gym · v49 · tocca per aggiornare</div>
+    </section>
+
+    <!-- TAB ALLENAMENTO -->
+    <section class="tab-panel" data-tab="allenamento">
+      <div class="tab-title">🏋️ Allenamento</div>
       <div id="trainingSection">
         <div id="homeList"></div>
         <div class="link-row">
@@ -519,11 +561,40 @@
           <button class="btn-ghost" onclick="show('scr-history'); renderHistory()">Storico</button>
         </div>
       </div>
-    </div></div>
-    <div class="acc" data-acc="food"><button class="acc-h" onclick="accToggle('food')"><span>🍽️ Alimentazione</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="foodRules"></div></div></div>
-    <div class="acc" data-acc="day"><button class="acc-h" onclick="accToggle('day')"><span>🕘 La mia giornata</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="dayBody"></div></div></div>
-    <div class="acc" data-acc="plan"><button class="acc-h" onclick="accToggle('plan')"><span>🗓️ Piano del mese</span><span class="acc-c">▾</span></button><div class="acc-b"><div id="planBody"></div></div></div>
+    </section>
+
+    <!-- TAB PROGRESSI -->
+    <section class="tab-panel" data-tab="progressi">
+      <div class="tab-title">📈 Progressi</div>
+      <div id="weightCard"></div>
+      <div id="progressCard"></div>
+    </section>
+
+    <!-- TAB GUIDA -->
+    <section class="tab-panel" data-tab="guida">
+      <div class="tab-title">📖 Guida</div>
+      <div class="tile-grid">
+        <div class="tile big" onclick="openGuide('supp')"><div class="tile-ic">💊</div><div class="tile-t">Integratori</div><div class="tile-s">cosa, quanto, quando</div></div>
+        <div class="tile big" onclick="openGuide('day')"><div class="tile-ic">🕘</div><div class="tile-t">La mia giornata</div><div class="tile-s">orari e regole</div></div>
+        <div class="tile big" onclick="openGuide('food')"><div class="tile-ic">🍽️</div><div class="tile-t">Alimentazione</div><div class="tile-s">piatto, proteine, mattina</div></div>
+        <div class="tile big" onclick="openGuide('plan')"><div class="tile-ic">🗓️</div><div class="tile-t">Piano</div><div class="tile-s" id="tilePlan">fasi e obiettivo</div></div>
+      </div>
+      <div class="link-row"><button class="btn-ghost" onclick="addProfile()">+ Persona</button><button class="btn-ghost" onclick="chooseBackground()">🖼️ Sfondo</button></div>
+      <div class="guide-body">
+        <div class="guide-sec" data-guide="supp"><div id="suppCard"></div></div>
+        <div class="guide-sec" data-guide="day"><div id="dayBody"></div></div>
+        <div class="guide-sec" data-guide="food"><div id="foodRules"></div></div>
+        <div class="guide-sec" data-guide="plan"><div id="planBody"></div></div>
+      </div>
+    </section>
+
   </main>
+  <nav class="tabbar">
+    <button class="tab on" data-tab="oggi" onclick="goTab('oggi')"><span>☀️</span>Oggi</button>
+    <button class="tab" data-tab="allenamento" onclick="goTab('allenamento')"><span>🏋️</span>Allenamento</button>
+    <button class="tab" data-tab="progressi" onclick="goTab('progressi')"><span>📈</span>Progressi</button>
+    <button class="tab" data-tab="guida" onclick="goTab('guida')"><span>📖</span>Guida</button>
+  </nav>
 </div>
 
 <!-- ============ SCHEDA ============ -->
@@ -1056,6 +1127,41 @@ function renderHome(){
   }).join('');
 }
 
+/* ================= SCHEDE DELLA HOME (tab) ================= */
+function goTab(name){
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-tab') === name); });
+  document.querySelectorAll('.tabbar .tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === name); });
+  store.set('gg_tab', name); window.scrollTo(0,0);
+}
+function openGuide(key){
+  document.querySelectorAll('.guide-sec').forEach(function(g){ g.classList.toggle('open', g.getAttribute('data-guide') === key); });
+  document.querySelectorAll('.tab-panel[data-tab="guida"] .tile').forEach(function(t){ t.classList.toggle('sel', (t.getAttribute('onclick')||'').indexOf("'"+key+"'") > -1); });
+  store.set('gg_guide', key);
+  const el = document.querySelector('.guide-sec.open'); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+}
+function renderHero(){
+  const h = document.getElementById('heroHi'), d = document.getElementById('heroDate'); if(!h) return;
+  const hr = new Date().getHours();
+  const sal = hr < 12 ? 'Buongiorno' : hr < 18 ? 'Ciao' : 'Buonasera';
+  h.textContent = sal + ', ' + activeProfile;
+  d.textContent = new Date().toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long'});
+}
+function renderTiles(){
+  const tw = document.getElementById('tileWeight'), ts = document.getElementById('tileSupp'), tp = document.getElementById('tilePlan');
+  if(tw) tw.textContent = weights[0] ? (weights[0].kg + ' kg') : '–';
+  if(ts){ const daily = supps.filter(isRoutine); const taken = suppsLog[todayStr()] || []; const n = daily.filter(function(x){ return taken.indexOf(suppName(x)) > -1; }).length; ts.textContent = n + '/' + daily.length; }
+  if(tp && activeProfile === profiles[0]){ const ph = planPhase(); tp.textContent = ph==='pre' ? 'ripartenza' : ph==='recovery' ? 'recupero fino al 14/12' : 'si riparte'; }
+}
+function forceUpdate(){
+  toast('Aggiorno…');
+  const done = function(){ window.location.reload(); };
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })
+      .then(function(){ return caches.keys(); }).then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })
+      .then(done, done);
+  } else done();
+}
+
 /* ================= CHECKLIST GIORNALIERA ================= */
 // voci: alcune "manuali" (si spuntano qui), altre "collegate" (lette da integratori e acqua, e spuntabili anche da qui)
 const CHECK_ITEMS = [
@@ -1064,7 +1170,7 @@ const CHECK_ITEMS = [
   {id:'dinner',  label:'Cena leggera', sub:'proteina + verdura, poco o niente carbo'},
   {id:'nosnack', label:'Niente spiluccare dopo cena', sub:'dopo cena si chiude il banco'},
   {id:'evening', label:'Ashwagandha + magnesio la sera', sub:'30–60 min prima di dormire', supps:['Ashwagandha','Magnesio']},
-  {id:'water',   label:'Acqua ~2 litri', sub:'segnala nella tendina Acqua', water:true}
+  {id:'water',   label:'Acqua ~2 litri', sub:'la segni nel riquadro Acqua qui sotto', water:true}
 ];
 let checkLog = store.get('gg_check_log', {});   // {data: [id,...]} solo per le voci manuali
 function suppNamesMatching(prefixes){ return supps.filter(function(x){ return prefixes.some(function(pf){ return suppName(x).toLowerCase().indexOf(pf.toLowerCase()) === 0; }); }).map(suppName); }
@@ -1082,14 +1188,14 @@ function toggleCheck(id){
     names.forEach(function(n){ const i = t.indexOf(n); if(on && i > -1) t.splice(i,1); if(!on && i < 0) t.push(n); });
     suppsLog[dk] = t; store.set('gg_supps_log', suppsLog); renderSupps();
   } else if(item.water){
-    if(checkDone(item, dk)){ toast('L’acqua la togli dalla tendina Acqua'); return; }
+    if(checkDone(item, dk)){ toast('L’acqua la correggi nel riquadro Acqua'); return; }
     water.ml = waterGoal; store.set('gg_water', water); renderWater();
   } else {
     const t = (checkLog[dk] || []).slice(); const i = t.indexOf(id);
     if(i > -1) t.splice(i,1); else t.push(id);
     checkLog[dk] = t; store.set('gg_check_log', checkLog);
   }
-  renderCheck(); renderToday();
+  renderCheck(); renderToday(); renderTiles();
 }
 // a fine giornata l'acqua va "congelata" nel log, altrimenti domani non si saprebbe più
 function freezeWaterCheck(){ const dk = todayStr(); if((water.ml||0) >= waterGoal){ const t = (checkLog[dk]||[]).slice(); if(t.indexOf('water') < 0){ t.push('water'); checkLog[dk] = t; store.set('gg_check_log', checkLog); } } }
@@ -1155,13 +1261,13 @@ function renderToday(){
   const cstk = isGigio ? checkStreak() : streak;
   const daysOff = last ? daysAgo(last.date) : null;
   let restTxt = '';
-  if(ph === 'recovery') restTxt = '<div class="today-rest">🩹 Fino al controllo del 14/12: niente pesi né sforzi, al massimo 10 min di vogatore tranquillo. Oggi conta la checklist, non la scheda.</div>';
+  if(ph === 'recovery') restTxt = '<div class="today-rest">🩹 Fino al controllo del 14/12 niente pesi, al massimo 10 min di vogatore tranquillo. Oggi conta la checklist.</div>';
   else if(ph === 'pre') restTxt = '<div class="today-rest">🚣 Piano: 10 min di vogatore tranquillo alcune mattine + una scheda 1–2 volte a settimana. Niente apnea sui carichi pesanti.'+(daysOff !== null && daysOff >= 4 ? ' Sono '+daysOff+' giorni fermo: bastano 5 minuti.' : '')+'</div>';
   else if(daysOff !== null && daysOff >= 4) restTxt = '<div class="today-rest">⚠️ Sono '+daysOff+' giorni che non ti alleni: bastano 5 minuti per iniziare, poi si vede.</div>';
   el.innerHTML = '<div class="today"><div class="today-h">Oggi</div>'+
     (nx && ph !== 'recovery' ? '<div class="today-main"><div class="t"><b>'+esc(nx.name)+'</b><span>'+lastTxt+'</span></div>'+
           '<button class="today-go" onclick="openScheda(\''+nx.id+'\')">Vai ›</button></div>' : '')+
-    (ph === 'recovery' ? '<div class="today-main"><div class="t"><b>Stop allenamento</b><span>'+lastTxt+'</span></div></div>' : '')+
+    (ph === 'recovery' ? '<div class="today-main"><div class="t"><b>Recupero</b><span>'+lastTxt+'</span><button class="today-ok" onclick="planClear()">✅ Ho l’ok del medico</button></div></div>' : '')+
     '<div class="today-stats">'+
       '<div class="today-stat"><b'+(wk>=goal?'':' class="warn"')+'>'+wk+'/'+goal+'</b><span>allenamenti<br>questa settimana</span></div>'+
       '<div class="today-stat"><b'+(cstk>0?'':' class="warn"')+'>'+cstk+'</b><span>giorni di fila<br>checklist</span></div>'+
@@ -1173,7 +1279,7 @@ function renderToday(){
 function renderFoodRules(){
   const el = document.getElementById('foodRules'); if(!el) return;
   // le regole sono quelle di Gigio: sul profilo di Erjola la tendina non compare
-  const acc = document.querySelector('.acc[data-acc="food"]'); if(acc) acc.style.display = (activeProfile === profiles[0]) ? '' : 'none';
+  const t = document.querySelector('.tile[onclick*="\'food\'"]'); if(t) t.style.display = (activeProfile === profiles[0]) ? '' : 'none';
   el.innerHTML = '<div class="food-rules">'+
     '<div class="food-rule"><div class="ic">🍛</div><div><b>La base: un pranzo completo vero</b><span>Carne o altra proteina + verdura + carboidrati + un filo d’olio. Nel resto della giornata le proteine arrivano dagli shake.</span></div></div>'+
     '<div class="food-rule"><div class="ic">🍽️</div><div><b>Regola del piatto</b><span>Metà verdura, un quarto proteina, un quarto carboidrati.</span>'+
@@ -1189,7 +1295,7 @@ function renderFoodRules(){
 /* ================= LA MIA GIORNATA (solo consultazione) ================= */
 function renderDay(){
   const el = document.getElementById('dayBody'); if(!el) return;
-  const acc = document.querySelector('.acc[data-acc="day"]'); if(acc) acc.style.display = (activeProfile === profiles[0]) ? '' : 'none';
+  const t = document.querySelector('.tile[onclick*="\'day\'"]'); if(t) t.style.display = (activeProfile === profiles[0]) ? '' : 'none';
   const step = function(t, title, body){ return '<div class="day-step"><div class="day-t">'+t+'</div><div><b>'+title+'</b><span>'+body+'</span></div></div>'; };
   el.innerHTML = '<div class="day">'+
     '<div class="day-intro">Non mangiare poco: mangiare <b>in ordine</b>. Orari fissi, cena leggera, dopo cena si chiude.</div>'+
@@ -1210,16 +1316,18 @@ const PLAN_SURGERY = '2026-11-10';   // operazione setto nasale
 const PLAN_RECOVERY_WEEKS = 3;       // (storico) stop completo dopo l'operazione
 const PLAN_CLEAR = '2026-12-14';     // controllo post-operazione: fino a lì niente sforzi, al massimo vogatore tranquillo
 function planPhase(){
+  if(store.get('gg_plan_cleared', false)) return 'after';
   const today = localDay(new Date()), op = localDay(PLAN_SURGERY);
   const end = localDay(PLAN_CLEAR);
   if(today < op) return 'pre';
   if(today < end) return 'recovery';
   return 'after';
 }
+function planClear(){ if(!confirm('Il medico ti ha dato l’ok a riprendere? Da ora la card Oggi torna a proporti le schede.')) return; store.set('gg_plan_cleared', true); renderToday(); renderPlan(); renderTiles(); toast('Si riparte, leggero 💪'); }
 function daysTo(iso){ return Math.round((localDay(iso) - localDay(new Date()))/86400000); }
 function renderPlan(){
   const el = document.getElementById('planBody'); if(!el) return;
-  const acc = document.querySelector('.acc[data-acc="plan"]'); if(acc) acc.style.display = (activeProfile === profiles[0]) ? '' : 'none';
+  const t = document.querySelector('.tile[onclick*="\'plan\'"]'); if(t) t.style.display = (activeProfile === profiles[0]) ? '' : 'none';
   const ph = planPhase(), dt = daysTo(PLAN_SURGERY);
   const now = ph==='pre' ? '⏳ Oggi: fase di ripartenza, '+dt+(dt===1?' giorno':' giorni')+' all’operazione'
            : ph==='recovery' ? '🩹 Oggi: recupero. Controllo il 14/12 ('+daysTo(PLAN_CLEAR)+' giorni): fino a lì niente sforzi, al massimo vogatore tranquillo'
@@ -1720,7 +1828,7 @@ function addWeight(){
   if(!(kg > 0)){ toast('Inserisci un peso valido'); return; }
   weights.unshift({ date: new Date().toISOString(), kg: Math.round(kg * 10) / 10 });
   store.set('gg_weights', weights);
-  renderWeight(); renderProgress();
+  renderWeight(); renderProgress(); renderTiles();
   toast('Peso aggiornato ⚖️');
 }
 function toggleWeightHistory(){
@@ -2317,7 +2425,7 @@ function switchProfile(name){
   applyBackground();
   waist = store.get('gg_waist', []); photos = store.get('gg_photos', []);
   renderProfileBar(); renderMsgCard(); renderWater(); renderWeight(); renderProgress(); checkLog = store.get('gg_check_log', {});
-  renderSupps(); renderHome(); renderCheck(); renderToday(); renderFoodRules(); renderDay(); renderPlan();
+  renderSupps(); renderHome(); renderCheck(); renderToday(); renderFoodRules(); renderDay(); renderPlan(); renderHero(); renderTiles();
   show('scr-home'); window.scrollTo(0,0);
   toast('Profilo: ' + name);
 }
@@ -2495,7 +2603,7 @@ function toggleSupp(i){
   const idx = taken.indexOf(nm);
   if(idx > -1) taken.splice(idx,1); else taken.push(nm);
   suppsLog[d] = taken; store.set('gg_supps_log', suppsLog);
-  renderSupps(); renderToday(); renderCheck();
+  renderSupps(); renderToday(); renderCheck(); renderTiles();
 }
 function addSupp(){
   const v = prompt('Nome integratore (es. Creatina):'); if(v === null) return;
@@ -2723,7 +2831,8 @@ renderWater();
 renderWeight();
 renderProgress();
 renderFoodHero();
-applyAcc();
+renderHero(); renderTiles();
+goTab(store.get('gg_tab','oggi')); openGuide(store.get('gg_guide','supp'));
 if('serviceWorker' in navigator){
   // aggiornamento automatico: quando c'è una versione nuova, l'app si ricarica da sola
   const _hadController = !!navigator.serviceWorker.controller;
