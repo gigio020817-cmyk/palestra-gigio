@@ -591,7 +591,7 @@
         <div class="tile" onclick="goTab('guida'); openGuide('supp')"><div class="tile-ic">💊</div><div class="tile-v" id="tileSupp">–</div><div class="tile-l">integratori oggi</div></div>
       </div>
       <div id="waterCard"></div>
-      <div class="version" onclick="forceUpdate()">Gigio Gym · v51 · tocca per aggiornare</div>
+      <div class="version" onclick="forceUpdate()">Gigio Gym · v52 · tocca per aggiornare</div>
     </section>
 
     <!-- TAB ALLENAMENTO -->
@@ -831,57 +831,57 @@ const DEFAULT_SCHEDE = [{
   id:'s4', owner:'Erjola', name:'Erjola A — Gambe e spinta',
   groups:[
     {label:'Gambe', exercises:[
-      {name:'Squat goblet con manubrio', sets:3, reps:'12 - 15', img:IMG+'Goblet_Squat/0.jpg'}
+      {alts:[{name:'Leg press', img:IMG+'Leg_Press/0.jpg'}, {name:'Step-up con manubri', img:IMG+'Dumbbell_Step_Ups/0.jpg'}], name:'Squat goblet con manubrio', sets:3, reps:'12 - 15', img:IMG+'Goblet_Squat/0.jpg'}
     ]},
     {label:'Affondi', exercises:[
-      {name:'Affondi sul posto con manubri (per gamba)', sets:3, reps:'10', img:IMG+'Dumbbell_Lunges/0.jpg'}
+      {alts:[{name:'Affondi indietro con manubri', img:IMG+'Dumbbell_Rear_Lunge/0.jpg'}, {name:'Affondi in movimento', img:IMG+'Dumbbell_Lunges/0.jpg'}], name:'Affondi sul posto con manubri (per gamba)', sets:3, reps:'10', img:IMG+'Dumbbell_Lunges/0.jpg'}
     ]},
     {label:'Petto + spalle (superset)', exercises:[
-      {name:'Distensioni su panca con manubri', sets:3, reps:'10 - 12', img:IMG+'Dumbbell_Bench_Press/0.jpg'},
-      {name:'Alzate laterali con manubri', sets:3, reps:'12 - 15', img:IMG+'Side_Lateral_Raise/0.jpg'}
+      {alts:[{name:'Panca inclinata con manubri', img:IMG+'Incline_Dumbbell_Press/0.jpg'}, {name:'Piegamenti (anche sulle ginocchia)', img:IMG+'Pushups/0.jpg'}], name:'Distensioni su panca con manubri', sets:3, reps:'10 - 12', img:IMG+'Dumbbell_Bench_Press/0.jpg'},
+      {alts:[{name:'Alzate laterali al cavo', img:IMG+'Cable_Seated_Lateral_Raise/0.jpg'}, {name:'Alzate frontali con manubri', img:IMG+'Front_Dumbbell_Raise/0.jpg'}], name:'Alzate laterali con manubri', sets:3, reps:'12 - 15', img:IMG+'Side_Lateral_Raise/0.jpg'}
     ]},
     {label:'Core', exercises:[
-      {name:'Plank', sets:2, reps:'30 - 45 sec', img:IMG+'Plank/0.jpg'}
+      {alts:[{name:'Plank laterale', img:IMG+'Side_Bridge/0.jpg'}, {name:'Crunch', img:IMG+'Crunches/0.jpg'}], name:'Plank', sets:2, reps:'30 - 45 sec', img:IMG+'Plank/0.jpg'}
     ]},
     {label:'Cardio', exercises:[
-      {name:'Vogatore — ritmo tranquillo', sets:1, reps:'03:30', img:''}
+      {alts:[{name:'Cyclette', img:IMG+'Bicycling_Stationary/0.jpg'}], name:'Vogatore — ritmo tranquillo', sets:1, reps:'03:30', img:IMG+'Rowing_Stationary/0.jpg'}
     ]}
   ]
 },{
   id:'s5', owner:'Erjola', name:'Erjola B — Schiena e tirata',
   groups:[
     {label:'Dorsali + schiena (superset)', exercises:[
-      {name:'Lat machine avanti', sets:3, reps:'10 - 12', img:IMG+'Wide-Grip_Lat_Pulldown/0.jpg'},
-      {name:'Rematore con manubrio un braccio (per lato)', sets:3, reps:'10 - 12', img:IMG+'One-Arm_Dumbbell_Row/0.jpg'}
+      {alts:[{name:'Lat machine presa larga', img:IMG+'Wide-Grip_Lat_Pulldown/0.jpg'}, {name:'Pulley basso', img:IMG+'Seated_Cable_Rows/0.jpg'}], name:'Lat machine avanti', sets:3, reps:'10 - 12', img:IMG+'Wide-Grip_Lat_Pulldown/0.jpg'},
+      {alts:[{name:'Pulley basso', img:IMG+'Seated_Cable_Rows/0.jpg'}, {name:'Rematore con kettlebell', img:IMG+'One-Arm_Kettlebell_Row/0.jpg'}], name:'Rematore con manubrio un braccio (per lato)', sets:3, reps:'10 - 12', img:IMG+'One-Arm_Dumbbell_Row/0.jpg'}
     ]},
     {label:'Femorali e glutei', exercises:[
-      {name:'Stacco rumeno con bilanciere', sets:3, reps:'10 - 12', img:IMG+'Romanian_Deadlift/0.jpg'}
+      {alts:[{name:'Stacco rumeno con manubri', img:IMG+'Stiff-Legged_Dumbbell_Deadlift/0.jpg'}, {name:'Leg curl sdraiato', img:IMG+'Lying_Leg_Curls/0.jpg'}], name:'Stacco rumeno con bilanciere', sets:3, reps:'10 - 12', img:IMG+'Romanian_Deadlift/0.jpg'}
     ]},
     {label:'Bicipiti + addome (superset)', exercises:[
-      {name:'Curl bicipiti con manubri', sets:3, reps:'12', img:IMG+'Dumbbell_Bicep_Curl/0.jpg'},
-      {name:'Crunch', sets:2, reps:'15 - 20', img:IMG+'Crunches/0.jpg'}
+      {alts:[{name:'Hammer curl', img:IMG+'Hammer_Curls/0.jpg'}, {name:'Curl al cavo in piedi', img:IMG+'Standing_Biceps_Cable_Curl/0.jpg'}], name:'Curl bicipiti con manubri', sets:3, reps:'12', img:IMG+'Dumbbell_Bicep_Curl/0.jpg'},
+      {alts:[{name:'Plank', img:IMG+'Plank/0.jpg'}, {name:'Plank laterale', img:IMG+'Side_Bridge/0.jpg'}], name:'Crunch', sets:2, reps:'15 - 20', img:IMG+'Crunches/0.jpg'}
     ]},
     {label:'Cardio', exercises:[
-      {name:'Tapis roulant — camminata veloce', sets:1, reps:'03:30', img:''}
+      {alts:[{name:'Cyclette', img:IMG+'Bicycling_Stationary/0.jpg'}], name:'Tapis roulant — camminata veloce', sets:1, reps:'03:30', img:IMG+'Walking_Treadmill/0.jpg'}
     ]}
   ]
 },{
   id:'s6', owner:'Erjola', name:'Erjola C — Total body',
   groups:[
     {label:'Glutei', exercises:[
-      {name:'Ponte per glutei con bilanciere', sets:3, reps:'15', img:IMG+'Barbell_Glute_Bridge/0.jpg'}
+      {alts:[{name:'Hip thrust con bilanciere', img:IMG+'Barbell_Hip_Thrust/0.jpg'}, {name:'Ponte glutei a una gamba', img:IMG+'Single_Leg_Glute_Bridge/0.jpg'}], name:'Ponte per glutei con bilanciere', sets:3, reps:'15', img:IMG+'Barbell_Glute_Bridge/0.jpg'}
     ]},
     {label:'Petto', exercises:[
-      {name:'Croci alla pectoral machine', sets:3, reps:'12', img:IMG+'Butterfly/0.jpg'}
+      {alts:[{name:'Croci con manubri su panca', img:IMG+'Dumbbell_Flyes/0.jpg'}, {name:'Croci ai cavi', img:IMG+'Cable_Crossover/0.jpg'}], name:'Croci alla pectoral machine', sets:3, reps:'12', img:IMG+'Butterfly/0.jpg'}
     ]},
     {label:'Dorsali', exercises:[
-      {name:'Lat machine presa stretta', sets:3, reps:'12', img:IMG+'Close-Grip_Front_Lat_Pulldown/0.jpg'}
+      {alts:[{name:'Lat machine presa larga', img:IMG+'Wide-Grip_Lat_Pulldown/0.jpg'}, {name:'Pulley basso', img:IMG+'Seated_Cable_Rows/0.jpg'}], name:'Lat machine presa stretta', sets:3, reps:'12', img:IMG+'Close-Grip_Front_Lat_Pulldown/0.jpg'}
     ]},
     {label:'Spalle', exercises:[
-      {name:'Spinte sopra la testa con manubri da seduta', sets:3, reps:'10 - 12', img:IMG+'Seated_Dumbbell_Press/0.jpg'}
+      {alts:[{name:'Shoulder press alla macchina', img:IMG+'Machine_Shoulder_Military_Press/0.jpg'}, {name:'Arnold press', img:IMG+'Arnold_Dumbbell_Press/0.jpg'}], name:'Spinte sopra la testa con manubri da seduta', sets:3, reps:'10 - 12', img:IMG+'Seated_Dumbbell_Press/0.jpg'}
     ]},
     {label:'Cardio', exercises:[
-      {name:'Vogatore a intervalli (1 min forte + 1 min piano)', sets:1, reps:'06:00', img:''}
+      {alts:[{name:'Tapis roulant — camminata veloce', img:IMG+'Walking_Treadmill/0.jpg'}], name:'Vogatore a intervalli (1 min forte + 1 min piano)', sets:1, reps:'06:00', img:IMG+'Rowing_Stationary/0.jpg'}
     ]}
   ]
 }];
@@ -963,6 +963,17 @@ if(!store.get('gg_seed_v5', false)){
   });
   store.set('gg_schede', schede);
   store.set('gg_seed_v5', true);
+}
+// v9: varianti con foto sulle schede di Erjola (s4-s6); storico e pesi intatti
+if(!store.get('gg_seed_v9', false)){
+  ['s4','s5','s6'].forEach(function(id){
+    var d = DEFAULT_SCHEDE.find(function(x){ return x.id === id; }); if(!d) return;
+    var i = schede.findIndex(function(x){ return x.id === id; });
+    var f = JSON.parse(JSON.stringify(d));
+    if(i >= 0){ f.owner = schede[i].owner || d.owner; schede[i] = f; } else schede.push(f);
+  });
+  store.set('gg_schede', schede);
+  store.set('gg_seed_v9', true);
 }
 // v8: schede di Gigio rifatte: Giorno A (spinta) / Giorno B (tirata) con una gamba a seduta, Giorno C extra; vogatore come riscaldamento
 if(!store.get('gg_seed_v8', false)){
@@ -1334,7 +1345,7 @@ function renderToday(){
     (ph === 'recovery' ? '<div class="today-main"><div class="t"><b>Recupero</b><span>'+lastTxt+'</span><button class="today-ok" onclick="planClear()">✅ Ho l’ok del medico</button></div></div>' : '')+
     '<div class="today-stats">'+
       '<div class="today-stat"><b'+(wk>=goal?'':' class="warn"')+'>'+wk+'/'+goal+'</b><span>allenamenti<br>questa settimana</span></div>'+
-      '<div class="today-stat"><b'+(cstk>0?'':' class="warn"')+'>'+cstk+'</b><span>giorni di fila<br>checklist</span></div>'+
+      '<div class="today-stat"><b'+(cstk>0?'':' class="warn"')+'>'+cstk+'</b><span>giorni di fila<br>'+(isGigio?'checklist':'integratori')+'</span></div>'+
       '<div class="today-stat"><b>'+sessions.length+'</b><span>allenamenti<br>in totale</span></div>'+
     '</div>'+ restTxt +'</div>';
 }
