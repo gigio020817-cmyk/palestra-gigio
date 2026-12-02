@@ -1,7 +1,9 @@
-const CACHE = 'gigio-gym-v49';
+const CACHE = 'gigio-gym-v50';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './goku.jpg', './img/erjola-bg.jpg'];
 // immagini esercizi impacchettate: precaricate così funzionano OFFLINE (in palestra)
 const IMG_SHELL = [
+  './img/exercises/Rowing_Stationary/0.jpg',
+  './img/exercises/Rowing_Stationary/1.jpg',
   './img/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg',
   './img/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg',
   './img/exercises/Pushups/0.jpg',
