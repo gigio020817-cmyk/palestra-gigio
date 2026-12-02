@@ -528,6 +528,48 @@
   .fbar .bar{width:100%; background:linear-gradient(180deg,#7ED2FF,#3E8BFF); border-radius:6px 6px 0 0; min-height:3px}
   .fbar .bl{color:var(--muted); font-size:11px}
   .fbar .bv{color:var(--txt); font-size:10px; min-height:12px}
+
+  /* ===== leggibilità: maiuscolo sulle cose importanti, testi più grandi, più contrasto ===== */
+  :root{ --muted:#B8BED6; }
+  body::before{ background-image:
+      linear-gradient(180deg, rgba(14,16,28,.62) 0%, rgba(14,16,28,.70) 50%, rgba(12,14,26,.82) 100%),
+      var(--bg-image, url('goku.jpg')) !important; }
+  .tab-title, .today-h, .check-h > span:first-child, .supp-h > span:first-child, .water-title, .w-title,
+  .sheet-title, header h1, .tile-t, .plan-t, .day-rt, .sc-glabel, .group-label, .wo-sslabel, .tabbar .tab, .cta, .today-go,
+  .check-done, .supp-grp, .supp-occ-h, .guide-sec .plan-now, .food-rule > div > b, .day-step > div > b{ text-transform:uppercase; letter-spacing:.3px }
+  .tab-title{font-size:22px}
+  .today-h{font-size:13px; color:var(--green)}
+  .today-main .t b{font-size:21px; text-transform:uppercase; letter-spacing:.3px}
+  .today-main .t span{font-size:14px; color:#D3D7E6}
+  .today-go{font-size:16px; padding:13px 18px}
+  .today-stat b{font-size:22px} .today-stat span{font-size:12px; color:#D3D7E6}
+  .today-rest{font-size:14px; color:#E3E6F0}
+  .check-h{font-size:17px} .check-count{font-size:17px}
+  .check-row{padding:12px 0; gap:14px}
+  .check-box{width:32px; height:32px; font-size:17px; border-width:2.5px}
+  .check-txt b{font-size:16px} .check-txt small{font-size:13px; color:#C9CEE0}
+  .tile-v{font-size:26px} .tile-l,.tile-s{font-size:13px; color:#C9CEE0} .tile-t{font-size:15px}
+  .tabbar .tab{font-size:11.5px; font-weight:800} .tabbar .tab span{font-size:23px}
+  .tabbar .tab.on{color:#173324; background:var(--green)}
+  .card .t b{font-size:19px; text-transform:uppercase; letter-spacing:.3px} .card .t span{font-size:14px; color:#C9CEE0}
+  .sc-name{font-size:18px; font-weight:800} .sc-badge{font-size:13px} .sc-last{font-size:13.5px} .howto{font-size:14px}
+  .wo-hinfo .n{font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:.3px}
+  .wo-hinfo .m{font-size:14px; color:#D3D7E6}
+  .set-line input{font-size:19px; font-weight:700}
+  .last-hint{font-size:14px; color:#D3D7E6}
+  .prog-tip{font-size:14px} .prog-tip b{font-size:15px; text-transform:uppercase} .prog-tip span{font-size:13px; color:#D3D7E6}
+  .cta{font-size:18px; font-weight:800}
+  .supp-name{font-size:16px; font-weight:600} .supp-note{font-size:13px; color:#C9CEE0} .supp-dose{font-size:14px}
+  .supp-grp{font-size:12.5px}
+  .water-amt{font-size:16px} .water-btns button{font-size:15px; font-weight:700}
+  .w-sub{font-size:14px; color:#C9CEE0} .w-big{font-size:30px}
+  .food-rule > div > b, .day-step > div > b{font-size:14.5px} .food-rule span, .day-step span{font-size:14px; color:#C9CEE0}
+  .plan-i{font-size:14.5px} .plan-now{font-size:15px}
+  .hero-date{font-size:14px; color:#E3E6F0}
+  .version{color:rgba(255,255,255,.6); font-size:12.5px}
+  .empty{font-size:15px}
+  .exl b{font-size:15px} .exl span{font-size:14px}
+  .hist .d, .sess .d{font-size:17px; text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -549,7 +591,7 @@
         <div class="tile" onclick="goTab('guida'); openGuide('supp')"><div class="tile-ic">💊</div><div class="tile-v" id="tileSupp">–</div><div class="tile-l">integratori oggi</div></div>
       </div>
       <div id="waterCard"></div>
-      <div class="version" onclick="forceUpdate()">Gigio Gym · v50 · tocca per aggiornare</div>
+      <div class="version" onclick="forceUpdate()">Gigio Gym · v51 · tocca per aggiornare</div>
     </section>
 
     <!-- TAB ALLENAMENTO -->
