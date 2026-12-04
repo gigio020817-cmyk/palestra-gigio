@@ -205,6 +205,12 @@
   .check{background:var(--panel); border-radius:var(--radius); margin:0 16px 12px; padding:12px 14px 10px; box-shadow:0 4px 14px rgba(0,0,0,.22)}
   .check-h{display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; margin-bottom:4px}
   .check-count{margin-left:auto; color:var(--green); font-size:15px}
+  .check-nav{width:32px; height:32px; border-radius:50%; border:none; background:var(--row); color:var(--txt); font-size:20px; line-height:1; padding:0; flex-shrink:0}
+  .check-nav:disabled{opacity:.25}
+  .check-day{min-width:70px; text-align:center}
+  .check.past{border:1px solid rgba(231,195,107,.45)}
+  .check.past .check-day{color:#E7C36B}
+  .check-pasthint{color:#E7C36B; font-size:12.5px; margin:2px 0 4px}
   .check-streak{color:#E7C36B; font-size:13px; font-weight:700}
   .check-row{display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid rgba(255,255,255,.06)}
   .check-box{width:28px; height:28px; border-radius:50%; border:2px solid var(--muted); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px; color:transparent}
@@ -591,7 +597,7 @@
         <div class="tile" onclick="goTab('guida'); openGuide('supp')"><div class="tile-ic">💊</div><div class="tile-v" id="tileSupp">–</div><div class="tile-l">integratori oggi</div></div>
       </div>
       <div id="waterCard"></div>
-      <div class="version" onclick="forceUpdate()">Gigio Gym · v52 · tocca per aggiornare</div>
+      <div class="version" onclick="forceUpdate()">Gigio Gym · v53 · tocca per aggiornare</div>
     </section>
 
     <!-- TAB ALLENAMENTO -->
@@ -1082,7 +1088,7 @@ sessions = store.get('gg_sessions', []);
 lastLog  = store.get('gg_last', {});
 
 // acqua: si azzera ogni nuovo giorno
-function todayStr(){ return new Date().toISOString().slice(0,10); }
+function todayStr(){ const x = new Date(); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
 let water = store.get('gg_water', null);
 if(!water || water.date !== todayStr()){ water = { date: todayStr(), ml: 0 }; store.set('gg_water', water); }
 let waterGoal = store.get('gg_water_goal', 2000);
@@ -1244,6 +1250,15 @@ const CHECK_ITEMS = [
   {id:'water',   label:'Acqua ~2 litri', sub:'la segni nel riquadro Acqua qui sotto', water:true}
 ];
 let checkLog = store.get('gg_check_log', {});   // {data: [id,...]} solo per le voci manuali
+let checkOffset = 0;                               // giorno mostrato nella checklist: 0 oggi, -1 ieri … fino a -7
+function checkDayKey(){ const d = new Date(); d.setDate(d.getDate() + checkOffset); return dayKey(d); }
+function checkShift(n){ checkOffset = Math.max(-7, Math.min(0, checkOffset + n)); renderCheck(); }
+function checkDayLabel(){
+  if(checkOffset === 0) return 'Oggi';
+  if(checkOffset === -1) return 'Ieri';
+  const d = new Date(); d.setDate(d.getDate() + checkOffset);
+  return d.toLocaleDateString('it-IT', {weekday:'short', day:'numeric', month:'short'});
+}
 function suppNamesMatching(prefixes){ return supps.filter(function(x){ return prefixes.some(function(pf){ return suppName(x).toLowerCase().indexOf(pf.toLowerCase()) === 0; }); }).map(suppName); }
 function checkDone(item, dk){
   if(item.supps){ const names = suppNamesMatching(item.supps); if(!names.length) return false; const t = suppsLog[dk] || []; return names.every(function(n){ return t.indexOf(n) > -1; }); }
@@ -1252,15 +1267,22 @@ function checkDone(item, dk){
 }
 function toggleCheck(id){
   const item = CHECK_ITEMS.find(function(x){ return x.id === id; }); if(!item) return;
-  const dk = todayStr();
+  const dk = checkDayKey();
   if(item.supps){
     const names = suppNamesMatching(item.supps); const on = checkDone(item, dk);
     const t = (suppsLog[dk] || []).slice();
     names.forEach(function(n){ const i = t.indexOf(n); if(on && i > -1) t.splice(i,1); if(!on && i < 0) t.push(n); });
     suppsLog[dk] = t; store.set('gg_supps_log', suppsLog); renderSupps();
   } else if(item.water){
-    if(checkDone(item, dk)){ toast('L’acqua la correggi nel riquadro Acqua'); return; }
-    water.ml = waterGoal; store.set('gg_water', water); renderWater();
+    if(dk !== todayStr()){
+      // giorno passato: si segna/toglie direttamente nel registro
+      const t = (checkLog[dk] || []).slice(); const i = t.indexOf('water');
+      if(i > -1) t.splice(i,1); else t.push('water');
+      checkLog[dk] = t; store.set('gg_check_log', checkLog);
+    } else {
+      if(checkDone(item, dk)){ toast('L’acqua la correggi nel riquadro Acqua'); return; }
+      water.ml = waterGoal; store.set('gg_water', water); renderWater();
+    }
   } else {
     const t = (checkLog[dk] || []).slice(); const i = t.indexOf(id);
     if(i > -1) t.splice(i,1); else t.push(id);
@@ -1281,11 +1303,16 @@ function renderCheck(){
   const el = document.getElementById('checkCard'); if(!el) return;
   if(activeProfile !== profiles[0]){ el.innerHTML = ''; return; }   // la checklist è di Gigio
   freezeWaterCheck();
-  const dk = todayStr();
+  const dk = checkDayKey(), isToday = (checkOffset === 0);
   const doneN = CHECK_ITEMS.filter(function(it){ return checkDone(it, dk); }).length;
   const stk = checkStreak();
-  el.innerHTML = '<div class="check"><div class="check-h"><span>✅ Oggi</span><span class="check-count">'+doneN+'/'+CHECK_ITEMS.length+'</span>'+
+  el.innerHTML = '<div class="check'+(isToday?'':' past')+'"><div class="check-h">'+
+    '<button class="check-nav" onclick="checkShift(-1)"'+(checkOffset<=-7?' disabled':'')+'>‹</button>'+
+    '<span class="check-day" onclick="checkOffset=0; renderCheck()">✅ '+checkDayLabel()+'</span>'+
+    '<button class="check-nav" onclick="checkShift(1)"'+(isToday?' disabled':'')+'>›</button>'+
+    '<span class="check-count">'+doneN+'/'+CHECK_ITEMS.length+'</span>'+
     (stk>0 ? '<span class="check-streak">🔥 '+stk+(stk===1?' giorno':' giorni')+'</span>' : '')+'</div>'+
+    (isToday ? '' : '<div class="check-pasthint">Stai segnando '+checkDayLabel().toLowerCase()+'. Tocca la data per tornare a oggi.</div>')+
     CHECK_ITEMS.map(function(it){
       const on = checkDone(it, dk);
       return '<div class="check-row'+(on?' on':'')+'" onclick="toggleCheck(\''+it.id+'\')">'+
